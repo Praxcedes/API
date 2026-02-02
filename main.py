@@ -1,6 +1,7 @@
-def main():
-    print("Hello from api!")
+from fastapi import fastapi
 
+app =FastAPI()
 
-if __name__ == "__main__":
-    main()
+@app.get("/healthy_check")
+async def ping():
+    return {"result": "healthy"}
